@@ -2,6 +2,8 @@
 
 const submit = document.getElementById('submit')
 const character = document.getElementById('character')
+const personalInfo = document.getElementById('personalInfo')
+const peliculas = document.getElementById('films')
 
 //Apikey para la segunda API que requiere autenticación
 const KEY = 'a9c02057'
@@ -36,10 +38,24 @@ const searchTitles = async () =>{
     })
 }
 
+//esta funcion se va a encargar de hacer la petición a la segunda API
+const getAditionalInfo = async () =>{
+    let box = document.createDocumentFragment()
+
+    films.forEach(f =>{
+        fetch(`https://www.omdbapi.com/?t=${f}&apikey=${KEY}`)
+            .then(response => response.json())
+            .then(data => {
+                
+            })
+    })
+}
+
 //funcion que se va a encargar de hacer una peticion a la API y recojer la informacion del personaje
 const searchCharacter = async () =>{
     let response = await fetch(`https://www.swapi.tech/api/people/?name=${character.value}`)
     let data = await response.json()
+    let box = document.createDocumentFragment()
 
     fullName = data.result[0].properties.name
     gender = data.result[0].properties.gender
@@ -49,7 +65,23 @@ const searchCharacter = async () =>{
     planet = await searchPlanet()
     await searchTitles()
 
-    console.log(films)
+    //Creamos la sección del personaje con la informacion de la primera API
+    let nombre = document.createElement('H2')
+    let sexo = document.createElement('P')
+    let altura = document.createElement('P')
+    let origen = document.createElement('P')
+
+    nombre.textContent = fullName
+    sexo.textContent = `Género : ${gender}`
+    altura.textContent = `Altura : ${height} cm` 
+    origen.textContent = `Planeta de Origen : ${planet}`
+
+    box.append(nombre, sexo, altura, origen)
+    personalInfo.appendChild(box)
+
+
+
+    if(films.length > 0) getAditionalInfo()
 }
 
 //Funcion intermedia que va a realizar la peticion a la API solo en caso de que se haya introducido datos en el buscador
@@ -68,6 +100,8 @@ const resetGeneralInfo = () =>{
     rawPlanet = ""
     rawFilms = []
     films = []
+
+    personalInfo.innerHTML = ""
 }
 
 /*LISTENERS*/
