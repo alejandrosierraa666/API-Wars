@@ -4,6 +4,7 @@ const submit = document.getElementById('submit')
 const character = document.getElementById('character')
 const personalInfo = document.getElementById('personalInfo')
 const peliculas = document.getElementById('films')
+let estado = true
 
 //Apikey para la segunda API que requiere autenticación
 const KEY = 'a9c02057'
@@ -43,12 +44,64 @@ const getAditionalInfo = async () =>{
     let box = document.createDocumentFragment()
 
     films.forEach(f =>{
+        console.log(f)
         fetch(`https://www.omdbapi.com/?t=${f}&apikey=${KEY}`)
             .then(response => response.json())
             .then(data => {
+                console.log(data)
+                let article = document.createElement('ARTICLE')
+                let titulo = document.createElement('P')
+                let image = document.createElement('IMG')
+                let resume = document.createElement('P')
+                let premios = document.createElement('P')
+                let puntuacion = document.createElement('P')
+                let duracion = document.createElement('P')
+                let fecha = document.createElement('P')
+
+                article.classList.add('film')
+                titulo.classList.add('character__planet')
+
+                image.src = data.Poster
+                image.onerror = () =>{
+                    image.src = '../assets/images/noDisponible.png'
+                }
+
+                titulo.textContent = data.Title
+                resume.textContent = data.Plot
+
+                if(data.Awards === 'N/A'){
+                    premios.textContent = 'No se conocen premios para esta película'
+                    premios.classList.add('not__found')
+                }else{
+                    premios.textContent = data.Awards
+                }
                 
+                if(data.Metascore === 'N/A'){
+                    puntuacion.textContent = 'No se conoce puntuación para esta película'
+                    puntuacion.classList.add('not__found')
+                }else{
+                    puntuacion.textContent = `${data.Metascore}/100`
+                    puntuacion.classList.add('character__planet')
+                }
+
+                if(data.Runtime === 'N/A'){
+                    duracion.textContent = 'No se conoce la duración de la película'
+                    duracion.classList.add('not__found')
+                }else{
+                    duracion.textContent = data.Runtime
+                }
+
+                fecha.textContent = data.Released
+                fecha.classList.add('character__gender')
+
+                article.append(titulo, image, resume, premios, puntuacion, duracion, fecha)
+                box.appendChild(article)
+                peliculas.appendChild(box)
             })
     })
+
+    estado = true
+
 }
 
 //funcion que se va a encargar de hacer una peticion a la API y recojer la informacion del personaje
@@ -72,16 +125,26 @@ const searchCharacter = async () =>{
     let origen = document.createElement('P')
 
     nombre.textContent = fullName
+    nombre.classList.add('character__name')
     sexo.textContent = `Género : ${gender}`
-    altura.textContent = `Altura : ${height} cm` 
-    origen.textContent = `Planeta de Origen : ${planet}`
+    sexo.classList.add('character__gender')
+    altura.textContent = `Altura : ${height} cm`
+    altura.classList.add('character__gender') 
+    origen.textContent = `Planeta de origen : ${planet}`
+    origen.classList.add('character__planet')
 
     box.append(nombre, sexo, altura, origen)
     personalInfo.appendChild(box)
+    personalInfo.style.display = 'block'
 
 
+    console.log(films.length)
 
     if(films.length > 0) getAditionalInfo()
+    else{
+    estado = true
+        peliculas.innerHTML = '<p class="not__found">No se han encontrado peliculas relacionadas con este personaje!</p>'
+    }
 }
 
 //Funcion intermedia que va a realizar la peticion a la API solo en caso de que se haya introducido datos en el buscador
@@ -102,11 +165,17 @@ const resetGeneralInfo = () =>{
     films = []
 
     personalInfo.innerHTML = ""
+    personalInfo.style.display = 'none'
+    peliculas.innerHTML = ""
 }
 
 /*LISTENERS*/
 submit.addEventListener('click', (e)=>{
     e.preventDefault()
-    resetGeneralInfo()
-    checkViability()
+
+    if(estado){
+        estado = false
+        resetGeneralInfo()
+        checkViability()
+    }
 })

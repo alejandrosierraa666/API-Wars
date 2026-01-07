@@ -1,19 +1,28 @@
+body{
+    background-image: url(../assets/images/bgImage2.jpg);
+    background-size: cover;
+}
+
 .general{
     max-width: 1300px;
     margin: 0 auto;
-    border: 1px solid black;
     display: grid;
     grid-auto-rows: auto;
     grid-template-areas: 
     "header"
     "main"
     "footer";
+    /* border: 1px solid white; */
+    background-color: #1e1e1e94;
+    border-radius: 10px;
+    padding: 30px;
 }
 
 .header{
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
     grid-area: header;
 }
 
@@ -37,4 +46,71 @@
 
 .footer{
     grid-area: footer;
+}
+
+.character{
+    text-align: center;
+    letter-spacing: 0.5rem;
+    box-shadow: 0 0 5px var(--yellow);
+    border-radius: 10px;
+    padding: 5px 0;
+    margin: 20px 0;
+    display: none;
+}
+
+.character__name{
+    color: var(--yellow);
+    font-weight: bold;
+    font-size: 2rem;
+}
+
+.character__gender{
+    color: var(--jedi);
+    font-weight: bold;
+}
+
+.character__height{
+    color: var(--sith);
+    font-weight: bold;
+}
+
+.character__planet{
+    color: var(--yellow);
+    font-weight: bold;
+    text-align: center;
+}
+
+.not__found{
+    color: var(--sith);
+    text-align: center;
+}
+
+.form{
+    display: flex;
+    justify-content: space-between;
+    /* border: 1px solid black; */
+}
+
+.form__name{
+    width: 90%;
+}
+
+.film{
+    border: 1px solid white;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    color: white;
+    letter-spacing: 0.2rem;
+    text-align: justify;
+    padding: 0 5px;
+    box-sizing: border-box;
+}
+
+.peliculas{
+    display: grid;
+    grid-auto-rows: auto;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
 }
