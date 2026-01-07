@@ -1,0 +1,59 @@
+.container{
+    height: 100vh;
+    background-color: var(--black);
+    color: var(--yellow);
+    letter-spacing: 3px;
+    position: relative;
+    overflow: hidden;
+}
+
+.info{
+    text-align: center;
+}
+
+.button{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 30px;
+    width: 300px;
+    text-decoration: none;
+    color: var(--black);
+    background-color: var(--yellow);
+    border-radius: 10px;
+    transition: all 0.5s ease;
+    border: 1px solid var(--yellow);
+}
+
+.button:hover{
+    box-shadow: 0 0 20px var(--yellow);
+    color: var(--yellow);
+    background-color: transparent;
+}
+
+.content{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.title:hover{
+    transform: scale(1.1);
+    cursor: pointer;
+    color: var(--sith);
+}
+
+.subtitle{
+    margin-top: 0;
+}
+
+.video{
+    width: 100%;
+    height: auto;
+}

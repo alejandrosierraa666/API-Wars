@@ -1,0 +1,40 @@
+.general{
+    max-width: 1300px;
+    margin: 0 auto;
+    border: 1px solid black;
+    display: grid;
+    grid-auto-rows: auto;
+    grid-template-areas: 
+    "header"
+    "main"
+    "footer";
+}
+
+.header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    grid-area: header;
+}
+
+.nav__list{
+    display: flex;
+    gap: 2rem;
+}
+
+.list__item{
+    list-style-type: none;
+}
+
+.list__link{
+    text-decoration: none;
+    color: var(--yellow);
+}
+
+.main{
+    grid-area: main;
+}
+
+.footer{
+    grid-area: footer;
+}
