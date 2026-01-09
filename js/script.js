@@ -62,33 +62,37 @@ const getAditionalInfo = async () =>{
                 titulo.classList.add('character__planet')
 
                 image.src = data.Poster
+                image.classList.add('imagen')
+
+                //Comprobamos si la ruta de imagen está mal. Ponemos un cartel predefinido
                 image.onerror = () =>{
                     image.src = '../assets/images/noDisponible.png'
                 }
 
                 titulo.textContent = data.Title
                 resume.textContent = data.Plot
+                resume.classList.add('resume')
 
                 if(data.Awards === 'N/A'){
-                    premios.textContent = 'No se conocen premios para esta película'
+                    premios.textContent = 'Premios: No se conocen premios para esta película'
                     premios.classList.add('not__found')
                 }else{
-                    premios.textContent = data.Awards
+                    premios.textContent = `Premios: ${data.Awards}`
                 }
                 
                 if(data.Metascore === 'N/A'){
-                    puntuacion.textContent = 'No se conoce puntuación para esta película'
+                    puntuacion.textContent = 'Puntuación: No se conoce puntuación para esta película'
                     puntuacion.classList.add('not__found')
                 }else{
-                    puntuacion.textContent = `${data.Metascore}/100`
+                    puntuacion.textContent = `Puntuación: ${data.Metascore}/100`
                     puntuacion.classList.add('character__planet')
                 }
 
                 if(data.Runtime === 'N/A'){
-                    duracion.textContent = 'No se conoce la duración de la película'
+                    duracion.textContent = 'Duración: No se conoce la duración de la película'
                     duracion.classList.add('not__found')
                 }else{
-                    duracion.textContent = data.Runtime
+                    duracion.textContent = `Duración: ${data.Runtime}`
                 }
 
                 fecha.textContent = data.Released

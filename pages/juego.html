@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/juego.css">
     <script src="../js/script.js" defer></script>
+    <script src="../js/menu.js" defer></script>
     <title>APIWars</title>
 </head>
 <body>
@@ -24,16 +25,61 @@
             </nav>
         </header>
 
-        <main class="main">
-            <form action="" class="form">
-                <input type="text" class="form__name" id="character" placeholder="Introduce el nombre del personaje...">
-                <input type="submit" value="Buscar" id="submit">
-            </form>
+        <section class="game__content">
+            <aside class="aside">
+                <p class="aside__title">Personajes contemplados por la APi</p>
 
-            <section id="personalInfo" class="character"></section>
-            <section id="films" class="peliculas"></section>
+                <ul class="list" id="list">
+                    <li class="list__item">
+                        <p class="item__info">Yoda</p>
+                    </li>
+                    <li class="list__item">
+                        <p class="item__info">Luke</p>
+                    </li>
+                    <li class="list__item">
+                        <p class="item__info">Darth vader</p>
+                    </li>
+                    <li class="list__item">
+                        <p class="item__info">R2-D2</p>
+                    </li>
+                    <li class="list__item">
+                        <p class="item__info">C-3Po</p>
+                    </li>
+                    <li class="list__item">
+                        <p class="item__info">Anakin</p>
+                    </li>
+                    <li class="list__item">
+                        <p class="item__info">Leia organa</p>
+                    </li>
+                    <li class="list__item">
+                        <p class="item__info">owen Lars</p>
+                    </li>
+                    <li class="list__item">
+                        <p class="item__info">Beru Whitesun lars</p>
+                    </li>
+                    <li class="list__item">
+                        <p class="item__info">R5-D4</p>
+                    </li>
+                    <li class="list__item">
+                        <p class="item__info">Biggs Darklighter</p>
+                    </li>
+                    <li class="list__item">
+                        <p class="item__info">obi-Wan Kenobi</p>
+                    </li>
+                </ul>
+            </aside>
 
-        </main>
+            <main class="main">
+                <form action="" class="form">
+                    <input type="text" class="form__name" id="character" placeholder="Introduce el nombre del personaje...">
+                    <input type="submit" value="Buscar" id="submit">
+                </form>
+    
+                <section id="personalInfo" class="character"></section>
+                <section id="films" class="peliculas"></section>
+    
+            </main>
+        </section>
 
         <footer class="footer">
 

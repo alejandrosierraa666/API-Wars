@@ -10,12 +10,44 @@ body{
     grid-auto-rows: auto;
     grid-template-areas: 
     "header"
-    "main"
+    "contenido"
     "footer";
     /* border: 1px solid white; */
     background-color: #1e1e1e94;
     border-radius: 10px;
     padding: 30px;
+}
+
+.game__content{
+    grid-area: contenido;
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: 400px 1fr;
+    justify-content: center;
+    align-content: center;
+    position: relative;
+}
+
+.aside{
+    box-shadow: 0 0 5px var(--yellow);
+    border-radius: 10px;
+    height: 570px;
+    position: sticky;
+    top: 10px;
+}
+
+.aside__title{
+    text-align: center;
+    color: var(--yellow);
+}
+
+.item__info{
+    color: var(--jedi);
+    cursor: pointer;
+}
+
+.item__info:hover{
+    color: var(--sith);
 }
 
 .header{
@@ -41,7 +73,7 @@ body{
 }
 
 .main{
-    grid-area: main;
+    border-radius: 1px solid white;
 }
 
 .footer{
@@ -88,7 +120,6 @@ body{
 .form{
     display: flex;
     justify-content: space-between;
-    /* border: 1px solid black; */
 }
 
 .form__name{
@@ -96,9 +127,10 @@ body{
 }
 
 .film{
-    border: 1px solid white;
+    box-shadow: 0 0 5px var(--yellow);
+    border-radius: 10px;
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     flex-direction: column;
     align-items: center;
     color: white;
@@ -113,4 +145,15 @@ body{
     grid-auto-rows: auto;
     gap: 1rem;
     grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+}
+
+.imagen{
+    width: 300px;
+    height: 400px;
+}
+
+.resume{
+    font-family: sans-serif;
+    letter-spacing: 0;
+    font-size: 1.3rem;
 }
