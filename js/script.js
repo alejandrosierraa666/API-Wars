@@ -30,13 +30,11 @@ const searchPlanet = async () =>{
 
 //Funcion que va a buscar los titulos de las peliculas en las que sale el personaje 
 const searchTitles = async () =>{
-    rawFilms.forEach(f =>{
-        fetch(f)
-            .then(response => response.json())
-            .then(data => {
-                films.push(data.result.properties.title)
-            })
-    })
+    for (let f of rawFilms){
+        let response = await fetch(f)
+        let data = await response.json()
+        films.push(data.result.properties.title)
+    }
 }
 
 //funcion que va a comprobar los datos que me llegan de la API, inlcuyendo un mensaje predefinido en caso de que éstos sean N/A. A su vez se encarga de añadir una clase css, en el caso de que la tuviese
@@ -45,7 +43,7 @@ const checkInfo = (data, element, option, className) =>{
         element.textContent = `${option.charAt(0).toUpperCase() + option.slice(1)} : No se conoce ${option} para esta película`
         element.classList.add('not__found')
     }else{
-        element.textContent = `${option.charAt(0).toUpperCase() + option.slice(1)} : ${data}`
+        element.textContent = `${option.charAt(0).toUpperCase() + option.slice(1)} : ${data.toLowerCase()}`
         if(className != null) element.classList.add(className)
     }
 }
@@ -55,17 +53,17 @@ const getAditionalInfo = async () =>{
     let box = document.createDocumentFragment()
 
     films.forEach(f =>{
-        console.log(f)
         fetch(`https://www.omdbapi.com/?t=${f}&apikey=${KEY}`)
             .then(response => response.json())
             .then(data => {
+
                 console.log(data)
                 let article = document.createElement('ARTICLE')
                 let titulo = document.createElement('P')
                 let image = document.createElement('IMG')
                 let resume = document.createElement('P')
-                let premios = document.createElement('P')
-                let puntuacion = document.createElement('P')
+                let pais = document.createElement('P')
+                let actors = document.createElement('P')
                 let duracion = document.createElement('P')
                 let fecha = document.createElement('P')
 
@@ -84,16 +82,16 @@ const getAditionalInfo = async () =>{
 
                 checkInfo(data.Plot, resume, 'resumen', 'resume')
 
-                checkInfo(data.Awards, premios, 'premios', null)
+                checkInfo(data.Country, pais, 'pais', null)
                 
-                checkInfo(data.Metascore, puntuacion, 'puntuación', 'character__planet')
+                checkInfo(data.Actors, actors, 'actores', 'character__planet')
 
                 checkInfo(data.Runtime, duracion, 'duración', null)
 
                 checkInfo(data.Released, fecha, 'fecha', 'character__gender')
 
 
-                article.append(titulo, image, resume, premios, puntuacion, duracion, fecha)
+                article.append(titulo, image, resume, pais, actors, duracion, fecha)
                 box.appendChild(article)
                 peliculas.appendChild(box)
             })
@@ -109,8 +107,10 @@ const searchCharacter = async () =>{
     let data = await response.json()
     let box = document.createDocumentFragment()
 
-    fullName = data.result[0].properties.name
-    gender = data.result[0].properties.gender
+    console.log(data)
+    
+    fullName = data.result[0].properties.name.toLowerCase()
+    data.result[0].properties.gender == 'n/a' ? gender = 'Desconocido' : gender = data.result[0].properties.gender
     height = data.result[0].properties.height
     rawPlanet = data.result[0].properties.homeworld
     rawFilms = data.result[0].properties.films
@@ -136,12 +136,9 @@ const searchCharacter = async () =>{
     personalInfo.appendChild(box)
     personalInfo.style.display = 'block'
 
-
-    console.log(films.length)
-
     if(films.length > 0) getAditionalInfo()
     else{
-    estado = true
+        estado = true
         peliculas.innerHTML = '<p class="not__found">No se han encontrado peliculas relacionadas con este personaje!</p>'
     }
 }
