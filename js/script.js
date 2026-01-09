@@ -39,6 +39,17 @@ const searchTitles = async () =>{
     })
 }
 
+//funcion que va a comprobar los datos que me llegan de la API, inlcuyendo un mensaje predefinido en caso de que éstos sean N/A. A su vez se encarga de añadir una clase css, en el caso de que la tuviese
+const checkInfo = (data, element, option, className) =>{
+    if(data == 'N/A'){
+        element.textContent = `${option.charAt(0).toUpperCase() + option.slice(1)} : No se conoce ${option} para esta película`
+        element.classList.add('not__found')
+    }else{
+        element.textContent = `${option.charAt(0).toUpperCase() + option.slice(1)} : ${data}`
+        if(className != null) element.classList.add(className)
+    }
+}
+
 //esta funcion se va a encargar de hacer la petición a la segunda API
 const getAditionalInfo = async () =>{
     let box = document.createDocumentFragment()
@@ -69,34 +80,18 @@ const getAditionalInfo = async () =>{
                     image.src = '../assets/images/noDisponible.png'
                 }
 
-                titulo.textContent = data.Title
-                resume.textContent = data.Plot
-                resume.classList.add('resume')
+                titulo.textContent = data.Title.toLowerCase()
 
-                if(data.Awards === 'N/A'){
-                    premios.textContent = 'Premios: No se conocen premios para esta película'
-                    premios.classList.add('not__found')
-                }else{
-                    premios.textContent = `Premios: ${data.Awards}`
-                }
+                checkInfo(data.Plot, resume, 'resumen', 'resume')
+
+                checkInfo(data.Awards, premios, 'premios', null)
                 
-                if(data.Metascore === 'N/A'){
-                    puntuacion.textContent = 'Puntuación: No se conoce puntuación para esta película'
-                    puntuacion.classList.add('not__found')
-                }else{
-                    puntuacion.textContent = `Puntuación: ${data.Metascore}/100`
-                    puntuacion.classList.add('character__planet')
-                }
+                checkInfo(data.Metascore, puntuacion, 'puntuación', 'character__planet')
 
-                if(data.Runtime === 'N/A'){
-                    duracion.textContent = 'Duración: No se conoce la duración de la película'
-                    duracion.classList.add('not__found')
-                }else{
-                    duracion.textContent = `Duración: ${data.Runtime}`
-                }
+                checkInfo(data.Runtime, duracion, 'duración', null)
 
-                fecha.textContent = data.Released
-                fecha.classList.add('character__gender')
+                checkInfo(data.Released, fecha, 'fecha', 'character__gender')
+
 
                 article.append(titulo, image, resume, premios, puntuacion, duracion, fecha)
                 box.appendChild(article)

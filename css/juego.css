@@ -72,10 +72,6 @@ body{
     color: var(--yellow);
 }
 
-.main{
-    border-radius: 1px solid white;
-}
-
 .footer{
     grid-area: footer;
 }
